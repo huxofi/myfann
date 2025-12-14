@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary Colors */
+  --coral-peach: #FFB89A;
+  --sunset-orange: #FF9966;
+  --lavender-purple: #B388FF;
+  --cyan: #26C6DA;
+  --deep-blue: #3949AB;
+  
+  /* Neutrals */
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --bg-light: #FAFAFA;
+  --bg-dark: #0D0D0D;
+  
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #FFB89A 0%, #FFAB91 50%, #FFE082 100%);
+  --gradient-cta: linear-gradient(135deg, #FFD54F 0%, #FF9966 100%);
+  --gradient-button: linear-gradient(135deg, #B388FF 0%, #CE93D8 100%);
+  --gradient-pink-peach: linear-gradient(135deg, #F48FB1 0%, #FFB89A 100%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FAFAFA;
+  color: #1A1A1A;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #B388FF, #CE93D8);
+  border-radius: 4px;
+}
+
+/* Animated gradient background */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Premium Glass Cards for Feature Sections */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65); /* Lower opacity to let the sunset shine through */
+  backdrop-filter: blur(16px);            /* The "Frost" effect */
+  border: 1px solid rgba(255, 255, 255, 0.8); /* A crisp white border */
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.05); /* Soft shadow */
+  border-radius: 24px;                    /* Matches your rounded aesthetic */
+  padding: 32px;
+}
+
+/* Ensure text is readable on glass */
+.glass-card h3 {
+  color: #111111; /* Black headline */
+  font-family: var(--font-fraunces), serif; /* Keep fancy font for headlines */
+}
+
+.glass-card p {
+  color: #4B5563; /* Dark Grey body - Critical for readability */
+  font-family: var(--font-inter), sans-serif; /* Clean font for reading */
+}
+
+/* Infinite scroll animation */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-scroll-reverse {
+  animation: scroll-reverse 30s linear infinite;
+}
+
+.animate-scroll-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Float animation for cards */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(var(--rotation, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--rotation, 0deg)); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(179, 136, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(179, 136, 255, 0.6); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Gradient Mask for Marquee */
+.mask-gradient {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
